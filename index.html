@@ -5,14 +5,13 @@
 ==============================================================================
  이 안내는 학생 화면에 나타나지 않지만, 저장소가 공개라서 누구나 볼 수 있습니다.
 
- [새 일차 웹앱을 더할 때]  이 파일은 고치지 않습니다.
-  웹앱 파일의 이름을 day02.html, day03.html ... day16.html로 바꾸어 이 파일과 같은 곳에 올리면,
-  시작 페이지가 파일을 찾아 그 일차를 저절로 엽니다. 이름은 모두 소문자이고 숫자는 두 자리입니다.
-  파일이 없는 일차는 '준비 중'(plain: true인 9, 10, 16일차는 내용만)으로 보이고 눌리지 않습니다.
- [늘 열리는 일차]    PLAN에 ready: true가 있으면 파일을 찾지 않고 바로 엽니다.
- [일차를 숨길 때]    그 일차의 파일을 저장소에서 지웁니다. ready: true가 있으면 그것도 지웁니다.
+ [구조]  이 저장소에는 index.html 하나만 둡니다. 일차별 웹앱은 모두 앱스 스크립트로 열립니다.
+ [새 일차 웹앱을 더할 때]
+  1. 학교 드라이브의 '고급물리학 웹앱' 폴더에 그 일차의 파일 두 개(dayNN.html, dayNN.key.json)를 넣습니다. 이 저장소에는 올리지 않습니다.
+  2. 아래 OPEN_DAYS에 일차 번호를 더합니다. 예: [1, 2, 15] 를 [1, 2, 3, 15] 로 바꾸면 3일차가 열립니다.
+ [일차를 숨길 때]    OPEN_DAYS에서 번호를 뺍니다. '준비 중'(plain: true인 9, 10, 16일차는 내용만)으로 보이고 눌리지 않습니다.
+ [주소가 바뀌면]     앱스 스크립트를 새로 배포해 주소가 바뀌면 APP_URL만 고칩니다.
  [일차의 내용을 고칠 때]  topics에 한 줄씩 적습니다.
- [확인할 곳]         파일 찾기는 깃허브 주소에서만 됩니다. 컴퓨터에서 이 파일을 바로 열면 ready 일차만 열립니다.
  [시뮬레이션]        아래 SIMS. 지금은 apphysics3000.kesug.com에 있는 웹앱을 새 탭으로 엽니다.
                      파일을 이 저장소로 옮기면 SIM_URL을 '' 로 바꿉니다.
  [기호]              sym에 적은 글자가 카드 왼쪽에 보입니다. <sub>, <sup>을 쓸 수 있습니다.
@@ -49,6 +48,9 @@ h1 { flex: 1; margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.02
 nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
 nav a { flex: none; padding: 10px 12px; border-radius: 10px; font-size: 16px; font-weight: 600; color: var(--sub); }
 nav a:hover { background: var(--quiet); color: var(--navy); }
+/* 학교 계정 안내 */
+.account { margin: 0 0 30px; padding: 14px 18px; border-radius: 14px; background: var(--tint); font-size: 16px; }
+.account strong { font-weight: 700; color: var(--teal); }
 /* 단원 */
 main.wrap { padding-top: 34px; padding-bottom: 44px; }
 section { margin-bottom: 46px; }
@@ -104,11 +106,14 @@ footer { padding: 18px 24px 30px; text-align: center; font-size: 15px; color: va
 <main class="wrap" id="main"></main>
 <footer>© 변재윤. All rights reserved.</footer>
 <script>
-/* ===== 2. 1일차부터 16일차까지의 진행 내용 ===== nav: 위쪽 메뉴에 보일 이름(없으면 메뉴에 넣지 않음) */
+/* ===== 2-1. 열리는 일차 ===== 새 일차는 OPEN_DAYS에 번호만 더합니다. 주소는 APP_URL 뒤에 ?day=번호를 붙여 만듭니다. */
+const APP_URL = 'https://script.google.com/a/macros/senedu.kr/s/AKfycbwukD0hRyZXf9jkEZMIuvyUbtDBdyKTcsn8_4au1gL1GtFi8sV-PzPDnN5h93JBP-0SZA/exec';
+const OPEN_DAYS = [1, 2, 15];
+/* ===== 2-2. 1일차부터 16일차까지의 진행 내용 ===== nav: 위쪽 메뉴에 보일 이름(없으면 메뉴에 넣지 않음) */
 const PENCIL = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19zM13.5 7l3.5 3.5"/></svg>';
 const PLAN = [
   { no: 'Ⅰ', name: '역학', nav: '역학', days: [
-    { day: 1, sym: 'F', topics: ['오리엔테이션', '1. 힘과 운동'], ready: true },
+    { day: 1, sym: 'F', topics: ['오리엔테이션', '1. 힘과 운동'] },
     { day: 2, sym: 'W', topics: ['2. 일과 에너지'] },
     { day: 3, sym: 'p', topics: ['3. 입자계의 운동'] },
     { day: 4, sym: 'L', topics: ['4. 회전 운동과 행성의 운동', '5. 이상 기체와 열역학 제1법칙'] },
@@ -130,7 +135,7 @@ const PLAN = [
   { no: 'Ⅳ', name: '현대 물리', nav: '현대 물리', days: [
     { day: 13, sym: 'γ', topics: ['1. 상대성 이론'] },
     { day: 14, sym: 'ψ', topics: ['2. 양자 역학'] },
-    { day: 15, sym: 'Δm', topics: ['3. 기본 입자와 핵반응'], ready: true },
+    { day: 15, sym: 'Δm', topics: ['3. 기본 입자와 핵반응'] },
   ] },
   { name: '시뮬레이션 실습', days: [
     { day: 16, sym: 'Δt', topics: ['Web VPython을 이용한 물리 시뮬레이션 실습'], plain: true },
@@ -166,21 +171,17 @@ const SIMS = [
 ];
 /* ===== 4. 화면 만들기 ===== */
 const symbol = a => `<div class="sym" aria-hidden="true"><span>${a.sym}</span></div>`;
-const fileOf = a => `day${String(a.day).padStart(2, '0')}.html`;
-const dayCard = (a, open) => {
+const dayCard = a => {
+  const open = OPEN_DAYS.includes(a.day);
   const inner = symbol(a) + `<div><small>${a.day}일차${open || a.plain ? '' : '<em>준비 중</em>'}</small>${a.topics.map(t => `<b>${t}</b>`).join('')}</div>`;
-  return open ? `<a class="card open" href="${fileOf(a)}">${inner}</a>` : `<div class="card ${a.plain ? 'plain' : 'soon'}" id="d${a.day}">${inner}</div>`;
+  return open ? `<a class="card open" href="${APP_URL}?day=${a.day}">${inner}</a>` : `<div class="card ${a.plain ? 'plain' : 'soon'}">${inner}</div>`;
 };
 const simCard = a => `<a class="card" href="${SIM_URL}${a.file}" ${SIM_URL ? 'target="_blank" rel="noopener"' : ''}>${symbol(a)}<div><b>${a.name}</b><small>${a.note}</small></div></a>`;
 document.getElementById('nav').innerHTML = PLAN.map((u, i) => u.nav ? `<a href="#u${i + 1}">${u.nav}</a>` : '').join('') + '<a href="#sim">시뮬레이션</a>';
 document.getElementById('main').innerHTML =
-  PLAN.map((u, i) => `<section id="u${i + 1}"><h2>${u.no ? `<i>${u.no}</i>` : ''}${u.name}</h2><div class="grid">${u.days.map(a => dayCard(a, a.ready)).join('')}</div></section>`).join('') +
+  '<p class="account"><strong>일차별 웹앱은 학교 구글 계정(senedu.kr)으로만 열립니다.</strong> 다른 계정이 로그인되어 있으면 모두 로그아웃하고 학교 계정으로만 로그인하세요.</p>' +
+  PLAN.map((u, i) => `<section id="u${i + 1}"><h2>${u.no ? `<i>${u.no}</i>` : ''}${u.name}</h2><div class="grid">${u.days.map(dayCard).join('')}</div></section>`).join('') +
   `<section id="sim"><h2>시뮬레이션 모음</h2>${SIMS.map(s => `<h3>${s.name}</h3><div class="grid">${s.apps.map(simCard).join('')}</div>`).join('')}</section>`;
-/* ===== 5. 올라온 일차 찾기 ===== 파일이 있으면 그 카드만 열리는 카드로 바꿉니다. 내용은 받지 않고 있는지만 물어봅니다(HEAD). */
-const exists = (file, again) => fetch(file, { method: 'HEAD', cache: 'no-cache' }).then(r => r.ok || (r.status >= 500 && again ? exists(file) : false), () => again ? exists(file) : false);
-if (location.protocol !== 'file:') PLAN.flatMap(u => u.days).filter(a => !a.ready).forEach(async a => {
-  if (await exists(fileOf(a), true)) document.getElementById('d' + a.day).outerHTML = dayCard(a, true);
-});
 </script>
 </body>
 </html>
