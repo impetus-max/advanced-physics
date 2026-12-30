@@ -5,16 +5,18 @@
 ==============================================================================
  이 안내는 학생 화면에 나타나지 않지만, 저장소가 공개라서 누구나 볼 수 있습니다.
 
- [새 일차 웹앱을 더할 때]
-  1. 웹앱 파일의 이름을 day02.html처럼 바꾸어 이 파일과 같은 곳에 올립니다.
-  2. 아래 PLAN에서 그 일차의 줄에 file: 'day02.html' 을 적습니다.
-     file이 없는 일차는 '준비 중'으로 보이고 눌리지 않습니다.
-     웹앱이 없는 날(총정리, 지필평가, 실습)은 plain: true 를 적어 내용만 보여 줍니다.
+ [새 일차 웹앱을 더할 때]  이 파일은 고치지 않습니다.
+  웹앱 파일의 이름을 day02.html, day03.html ... day16.html로 바꾸어 이 파일과 같은 곳에 올리면,
+  시작 페이지가 파일을 찾아 그 일차를 저절로 엽니다. 이름은 모두 소문자이고 숫자는 두 자리입니다.
+  파일이 없는 일차는 '준비 중'(plain: true인 9, 10, 16일차는 내용만)으로 보이고 눌리지 않습니다.
+ [늘 열리는 일차]    PLAN에 ready: true가 있으면 파일을 찾지 않고 바로 엽니다.
+ [일차를 숨길 때]    그 일차의 파일을 저장소에서 지웁니다. ready: true가 있으면 그것도 지웁니다.
  [일차의 내용을 고칠 때]  topics에 한 줄씩 적습니다.
- [잠시 숨길 때]      그 줄의 file을 지우면 '준비 중'으로 돌아갑니다.
+ [확인할 곳]         파일 찾기는 깃허브 주소에서만 됩니다. 컴퓨터에서 이 파일을 바로 열면 ready 일차만 열립니다.
  [시뮬레이션]        아래 SIMS. 지금은 apphysics3000.kesug.com에 있는 웹앱을 새 탭으로 엽니다.
                      파일을 이 저장소로 옮기면 SIM_URL을 '' 로 바꿉니다.
  [기호]              sym에 적은 글자가 카드 왼쪽에 보입니다. <sub>, <sup>을 쓸 수 있습니다.
+ [로고]              header 안의 svg(E = mc²)와 브라우저 탭 아이콘(link rel="icon", mc²)
  [색과 글자 크기]    아래 style의 :root
 -->
 <html lang="ko">
@@ -22,7 +24,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>고급 물리학</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232b36dc'/%3E%3Cpath d='M6 4v6.5c0 3.6 2.3 5.5 6 5.5s6-1.9 6-5.5V4M12 3.5v17' fill='none' stroke='%23fff' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Crect width=%2248%22 height=%2248%22 rx=%2211%22 fill=%22%232b36dc%22/%3E%3Ctext x=%224%22 y=%2233%22 textLength=%2240%22 lengthAdjust=%22spacingAndGlyphs%22 font-family=%22Georgia,serif%22 font-style=%22italic%22 font-weight=%22700%22 font-size=%2227%22 fill=%22%23fff%22%3Emc%3Ctspan dy=%22-9%22 font-size=%2217%22 fill=%22%239fe3e3%22%3E2%3C/tspan%3E%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* ===== 1. 디자인 ===== */
@@ -42,7 +44,7 @@ a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 /* 위쪽 막대 */
 header { position: sticky; top: 0; z-index: 5; background: rgb(255 255 255/.93); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
 header .wrap { display: flex; align-items: center; gap: 12px; min-height: 66px; }
-.logo { flex: none; width: 38px; height: 38px; border-radius: 10px; background: var(--blue); }
+.logo { flex: none; width: 80px; height: 38px; border-radius: 10px; background: var(--blue); }
 h1 { flex: 1; margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
 nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
 nav a { flex: none; padding: 10px 12px; border-radius: 10px; font-size: 16px; font-weight: 600; color: var(--sub); }
@@ -83,7 +85,7 @@ footer { padding: 18px 24px 30px; text-align: center; font-size: 15px; color: va
   html { scroll-padding-top: 122px; }
   .wrap { padding: 0 16px; }
   header .wrap { flex-wrap: wrap; gap: 0 10px; padding-top: 9px; }
-  .logo { width: 34px; height: 34px; }
+  .logo { width: 71px; height: 34px; }
   nav { width: 100%; margin: 0 -8px; }
   nav a { padding: 11px 9px; font-size: 15.5px; }
   main.wrap { padding-top: 24px; }
@@ -95,7 +97,7 @@ footer { padding: 18px 24px 30px; text-align: center; font-size: 15px; color: va
 </head>
 <body>
 <header><div class="wrap">
-<svg class="logo" viewBox="0 0 24 24" role="img" aria-label="파동 함수 기호"><path d="M6 5v5.5c0 3.5 2.3 5.3 6 5.3s6-1.8 6-5.3V5M12 4v16" fill="none" stroke="#9fe3e3" stroke-width="2.2" stroke-linecap="round"/></svg>
+<svg class="logo" viewBox="0 0 92 44" role="img" aria-label="질량 에너지 등가 E=mc²"><text x="9" y="30" textLength="74" lengthAdjust="spacingAndGlyphs" font-family="Georgia,'Times New Roman','Noto Serif',serif" font-style="italic" font-weight="700" font-size="24" fill="#fff">E = mc<tspan dy="-8" font-size="15" fill="#9fe3e3">2</tspan></text></svg>
 <h1>고급 물리학</h1>
 <nav id="nav" aria-label="단원"></nav>
 </div></header>
@@ -106,7 +108,7 @@ footer { padding: 18px 24px 30px; text-align: center; font-size: 15px; color: va
 const PENCIL = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19zM13.5 7l3.5 3.5"/></svg>';
 const PLAN = [
   { no: 'Ⅰ', name: '역학', nav: '역학', days: [
-    { day: 1, sym: 'F', topics: ['오리엔테이션', '1. 힘과 운동'], file: 'day01.html' },
+    { day: 1, sym: 'F', topics: ['오리엔테이션', '1. 힘과 운동'], ready: true },
     { day: 2, sym: 'W', topics: ['2. 일과 에너지'] },
     { day: 3, sym: 'p', topics: ['3. 입자계의 운동'] },
     { day: 4, sym: 'L', topics: ['4. 회전 운동과 행성의 운동', '5. 이상 기체와 열역학 제1법칙'] },
@@ -128,7 +130,7 @@ const PLAN = [
   { no: 'Ⅳ', name: '현대 물리', nav: '현대 물리', days: [
     { day: 13, sym: 'γ', topics: ['1. 상대성 이론'] },
     { day: 14, sym: 'ψ', topics: ['2. 양자 역학'] },
-    { day: 15, sym: 'Δm', topics: ['3. 기본 입자와 핵반응'], file: 'day15.html' },
+    { day: 15, sym: 'Δm', topics: ['3. 기본 입자와 핵반응'], ready: true },
   ] },
   { name: '시뮬레이션 실습', days: [
     { day: 16, sym: 'Δt', topics: ['Web VPython을 이용한 물리 시뮬레이션 실습'], plain: true },
@@ -164,15 +166,21 @@ const SIMS = [
 ];
 /* ===== 4. 화면 만들기 ===== */
 const symbol = a => `<div class="sym" aria-hidden="true"><span>${a.sym}</span></div>`;
-const dayCard = a => {
-  const inner = symbol(a) + `<div><small>${a.day}일차${a.file || a.plain ? '' : '<em>준비 중</em>'}</small>${a.topics.map(t => `<b>${t}</b>`).join('')}</div>`;
-  return a.file ? `<a class="card open" href="${a.file}">${inner}</a>` : `<div class="card ${a.plain ? 'plain' : 'soon'}">${inner}</div>`;
+const fileOf = a => `day${String(a.day).padStart(2, '0')}.html`;
+const dayCard = (a, open) => {
+  const inner = symbol(a) + `<div><small>${a.day}일차${open || a.plain ? '' : '<em>준비 중</em>'}</small>${a.topics.map(t => `<b>${t}</b>`).join('')}</div>`;
+  return open ? `<a class="card open" href="${fileOf(a)}">${inner}</a>` : `<div class="card ${a.plain ? 'plain' : 'soon'}" id="d${a.day}">${inner}</div>`;
 };
 const simCard = a => `<a class="card" href="${SIM_URL}${a.file}" ${SIM_URL ? 'target="_blank" rel="noopener"' : ''}>${symbol(a)}<div><b>${a.name}</b><small>${a.note}</small></div></a>`;
 document.getElementById('nav').innerHTML = PLAN.map((u, i) => u.nav ? `<a href="#u${i + 1}">${u.nav}</a>` : '').join('') + '<a href="#sim">시뮬레이션</a>';
 document.getElementById('main').innerHTML =
-  PLAN.map((u, i) => `<section id="u${i + 1}"><h2>${u.no ? `<i>${u.no}</i>` : ''}${u.name}</h2><div class="grid">${u.days.map(dayCard).join('')}</div></section>`).join('') +
+  PLAN.map((u, i) => `<section id="u${i + 1}"><h2>${u.no ? `<i>${u.no}</i>` : ''}${u.name}</h2><div class="grid">${u.days.map(a => dayCard(a, a.ready)).join('')}</div></section>`).join('') +
   `<section id="sim"><h2>시뮬레이션 모음</h2>${SIMS.map(s => `<h3>${s.name}</h3><div class="grid">${s.apps.map(simCard).join('')}</div>`).join('')}</section>`;
+/* ===== 5. 올라온 일차 찾기 ===== 파일이 있으면 그 카드만 열리는 카드로 바꿉니다. 내용은 받지 않고 있는지만 물어봅니다(HEAD). */
+const exists = (file, again) => fetch(file, { method: 'HEAD', cache: 'no-cache' }).then(r => r.ok || (r.status >= 500 && again ? exists(file) : false), () => again ? exists(file) : false);
+if (location.protocol !== 'file:') PLAN.flatMap(u => u.days).filter(a => !a.ready).forEach(async a => {
+  if (await exists(fileOf(a), true)) document.getElementById('d' + a.day).outerHTML = dayCard(a, true);
+});
 </script>
 </body>
 </html>
